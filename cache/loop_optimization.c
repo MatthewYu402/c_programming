@@ -53,28 +53,11 @@ f32 mat_sum1(matrix* mat) {
  *
 */
 
-void mat_mul_mid(matrix* out, const matrix* a, const matrix* b) {
-  out->rows = a->rows;
-  out->cols = b->cols;
-
-  memset(out->data, 0, out->rows * out->cols);
-
-  for (u32 i = 0; i < out->rows; i++) {
-    for (u32 j = 0; j < out->cols; j++) {
-      for (u32 k = 0; k < a->cols; k++) {
-        out->data[j + i * a->cols] += 
-          a->data[k + i * a->cols] * 
-          b->data[i + k * b->rows];
-      }
-    }
-  }
-}
-
 void mat_mul_best(matrix* out, const matrix* a, const matrix* b) {
   out->rows = a->rows;
   out->cols = b->cols;
 
-  memset(out->data, 0, out->rows * out->cols);
+  memset(out->data, 0, sizeof(f32) * out->rows * out->cols);
 
   for (u32 i = 0; i < out->rows; i++) {
     for (u32 k = 0; k < a->cols; k++) {
@@ -87,11 +70,28 @@ void mat_mul_best(matrix* out, const matrix* a, const matrix* b) {
   }
 }
 
+void mat_mul_mid(matrix* out, const matrix* a, const matrix* b) {
+  out->rows = a->rows;
+  out->cols = b->cols;
+
+  memset(out->data, 0, sizeof(f32) * out->rows * out->cols);
+
+  for (u32 i = 0; i < out->rows; i++) {
+    for (u32 j = 0; j < out->cols; j++) {
+      for (u32 k = 0; k < a->cols; k++) {
+        out->data[j + i * a->cols] += 
+          a->data[k + i * a->cols] * 
+          b->data[i + k * b->rows];
+      }
+    }
+  }
+}
+
 void mat_mul_worst(matrix* out, const matrix* a, const matrix* b) {
   out->rows = a->rows;
   out->cols = b->cols;
 
-  memset(out->data, 0, out->rows * out->cols);
+  memset(out->data, 0, sizeof(f32) * out->rows * out->cols);
 
   for (u32 j = 0; j < out->cols; j++) {
     for (u32 k = 0; k < a->cols; k++) {
