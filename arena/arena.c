@@ -6,6 +6,7 @@
 #include <stdalign.h>
 #include <unistd.h>
 #include <sys/mman.h>
+#include "arena.h"
 
 typedef int8_t  i8;
 typedef int16_t i16;
@@ -36,33 +37,10 @@ typedef i32 b32;
 #define PUSH_ARRAY_ZERO(arena, T, n) (T*)arena_push((arena), sizeof(T) * (n), true)
 
 u32 get_page_size(void);
-
 void* plat_mem_reserve(u64 size);
 b32 plat_mem_commit(void* addr, u64 size);
 b32 plat_mem_decommit(void* addr, u64 size);
 b32 plat_mem_release(void* addr, u64 size);
-
-/*
- * Reserve - set aside a range of addresses with no RAM used, just a promise
- * 
- * Commit - back these pages with real memory - Actual RAM used for R/W
- *
-*/
-typedef struct {
-  u64 reserve_size; // total address range
-  u64 commit_size;  // how much to commit at a time
-
-  u64 pos;          // next free byte in arena
-  u64 commit_pos;   // how far we've committed
-} mem_arena;
-
-mem_arena* arena_init(u64 reserve_size, u64 commit_size);
-void arena_destroy(mem_arena* arena);
-void* arena_push(mem_arena* arena, u64 size, b32 zero_out);
-void arena_pop(mem_arena* arena, u64 size);
-void arena_pop_to(mem_arena* arena, u64 pos);
-void arena_clear(mem_arena* arena);
-
 
 mem_arena* arena_init(u64 reserve_size, u64 commit_size) {
   u32 page_size = get_page_size();
