@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="172" viewBox="0 0 680 172" role="img"><title>Arena memory layout</title><style>
+.t{font:500 14px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328} .s{font:400 12px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#59636e}
+.hdr{fill:#EEEDFE;stroke:#534AB7} .hdrt{fill:#3C3489}
+.used{fill:#E1F5EE;stroke:#0F6E56} .usedt{fill:#085041}
+.ready{fill:#FFFFFF;stroke:#0F6E56;stroke-dasharray:4 3}
+.ghost{fill:#F1EFE8;stroke:#888780;stroke-dasharray:4 3} .ghostt{fill:#5F5E5A}
+.free{fill:#FFFFFF;stroke:#B4B2A9}
+.bad{fill:#FAECE7;stroke:#993C1D} .badt{fill:#712B13}
+.ln{stroke:#59636e;stroke-width:1;fill:none} .grn{stroke:#1D9E75;stroke-width:1;fill:none}
+@media (prefers-color-scheme: dark){
+.t{fill:#e6edf3} .s{fill:#9198a1}
+.hdr{fill:#3C3489;stroke:#AFA9EC} .hdrt{fill:#EEEDFE}
+.used{fill:#085041;stroke:#5DCAA5} .usedt{fill:#E1F5EE}
+.ready{fill:#0d1117;stroke:#5DCAA5}
+.ghost{fill:#2C2C2A;stroke:#888780} .ghostt{fill:#D3D1C7}
+.free{fill:#0d1117;stroke:#5F5E5A}
+.bad{fill:#712B13;stroke:#F0997B} .badt{fill:#FAECE7}
+.ln{stroke:#9198a1} .grn{stroke:#5DCAA5} }
+</style><text x="340" y="28" text-anchor="middle" dominant-baseline="central" class="t">One contiguous block of memory</text><rect x="40" y="50" width="110" height="44" rx="4" class="hdr" stroke-width="1"/><text x="95.0" y="72.0" text-anchor="middle" dominant-baseline="central" class="t hdrt">mem_arena</text><rect x="150" y="50" width="250" height="44" rx="4" class="used" stroke-width="1"/><text x="275.0" y="72.0" text-anchor="middle" dominant-baseline="central" class="t usedt">pushed data</text><rect x="400" y="50" width="240" height="44" rx="4" class="free" stroke-width="1"/><text x="520.0" y="72.0" text-anchor="middle" dominant-baseline="central" class="s">free</text><line x1="40" y1="94" x2="40" y2="102" class="ln"/><text x="40" y="116" text-anchor="start" class="s">base</text><line x1="150" y1="94" x2="150" y2="102" class="ln"/><text x="150" y="116" text-anchor="middle" class="s">ARENA_BASE_POS</text><line x1="400" y1="94" x2="400" y2="102" class="ln"/><text x="400" y="116" text-anchor="middle" class="s">pos</text><line x1="640" y1="94" x2="640" y2="102" class="ln"/><text x="640" y="116" text-anchor="end" class="s">reserve_size</text><text x="340" y="150" text-anchor="middle" dominant-baseline="central" class="s">push = hand out memory at pos, then move pos forward</text></svg>

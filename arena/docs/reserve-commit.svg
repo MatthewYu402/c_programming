@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="222" viewBox="0 0 680 222" role="img"><title>Reserve vs commit</title><style>
+.t{font:500 14px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328} .s{font:400 12px -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#59636e}
+.hdr{fill:#EEEDFE;stroke:#534AB7} .hdrt{fill:#3C3489}
+.used{fill:#E1F5EE;stroke:#0F6E56} .usedt{fill:#085041}
+.ready{fill:#FFFFFF;stroke:#0F6E56;stroke-dasharray:4 3}
+.ghost{fill:#F1EFE8;stroke:#888780;stroke-dasharray:4 3} .ghostt{fill:#5F5E5A}
+.free{fill:#FFFFFF;stroke:#B4B2A9}
+.bad{fill:#FAECE7;stroke:#993C1D} .badt{fill:#712B13}
+.ln{stroke:#59636e;stroke-width:1;fill:none} .grn{stroke:#1D9E75;stroke-width:1;fill:none}
+@media (prefers-color-scheme: dark){
+.t{fill:#e6edf3} .s{fill:#9198a1}
+.hdr{fill:#3C3489;stroke:#AFA9EC} .hdrt{fill:#EEEDFE}
+.used{fill:#085041;stroke:#5DCAA5} .usedt{fill:#E1F5EE}
+.ready{fill:#0d1117;stroke:#5DCAA5}
+.ghost{fill:#2C2C2A;stroke:#888780} .ghostt{fill:#D3D1C7}
+.free{fill:#0d1117;stroke:#5F5E5A}
+.bad{fill:#712B13;stroke:#F0997B} .badt{fill:#FAECE7}
+.ln{stroke:#9198a1} .grn{stroke:#5DCAA5} }
+</style><line x1="40" y1="44" x2="40" y2="56" class="ln"/><line x1="640" y1="44" x2="640" y2="56" class="ln"/><line x1="40" y1="50" x2="640" y2="50" class="ln"/><text x="340" y="30" text-anchor="middle" dominant-baseline="central" class="s">reserve_size: address range only, no RAM (PROT_NONE)</text><line x1="40" y1="78" x2="40" y2="90" class="grn"/><line x1="300" y1="78" x2="300" y2="90" class="grn"/><line x1="40" y1="84" x2="300" y2="84" class="grn"/><text x="170" y="68" text-anchor="middle" dominant-baseline="central" class="s">committed: allowed to read/write</text><rect x="40" y="100" width="60" height="44" rx="4" class="hdr" stroke-width="1"/><text x="70.0" y="122.0" text-anchor="middle" dominant-baseline="central" class="t hdrt">Header</text><rect x="100" y="100" width="110" height="44" rx="4" class="used" stroke-width="1"/><text x="155.0" y="122.0" text-anchor="middle" dominant-baseline="central" class="t usedt">Used</text><rect x="210" y="100" width="90" height="44" rx="4" class="ready" stroke-width="1"/><text x="255.0" y="122.0" text-anchor="middle" dominant-baseline="central" class="s">Ready</text><rect x="300" y="100" width="340" height="44" rx="4" class="ghost" stroke-width="1"/><text x="470.0" y="122.0" text-anchor="middle" dominant-baseline="central" class="s ghostt">Reserved, not committed</text><line x1="210" y1="144" x2="210" y2="152" class="ln"/><text x="210" y="166" text-anchor="middle" class="s">pos</text><line x1="300" y1="144" x2="300" y2="152" class="ln"/><text x="300" y="166" text-anchor="middle" class="s">commit_pos</text><line x1="640" y1="144" x2="640" y2="152" class="ln"/><text x="640" y="166" text-anchor="end" class="s">reserve_size</text><text x="340" y="200" text-anchor="middle" dominant-baseline="central" class="s">When pos would pass commit_pos, commit another commit_size chunk</text></svg>
