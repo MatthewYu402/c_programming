@@ -1,0 +1,5 @@
+positive
+negative
+zero_dividend
+div_zero
+bad_input

@@ -1,0 +1,7 @@
+6
+push 4
+push 5
+peek
+print
+pop
+print

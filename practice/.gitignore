@@ -1,0 +1,5 @@
+build/
+*.o
+a.out
+.DS_Store
+problems/29_posix_copy/tests/dst_*.txt

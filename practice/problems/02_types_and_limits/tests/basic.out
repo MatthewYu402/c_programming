@@ -1,0 +1,8 @@
+CHAR_BIT=8
+sizeof_int8_t=1
+sizeof_int16_t=2
+sizeof_int32_t=4
+sizeof_int64_t=8
+INT_MIN=-2147483648
+INT_MAX=2147483647
+UINT_MAX=4294967295

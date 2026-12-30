@@ -1,0 +1,4 @@
+cycle
+none
+self
+single_end

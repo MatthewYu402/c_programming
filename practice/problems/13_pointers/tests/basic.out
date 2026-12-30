@@ -1,0 +1,3 @@
+before: a=3 b=9
+after: a=9 b=3
+sum=12

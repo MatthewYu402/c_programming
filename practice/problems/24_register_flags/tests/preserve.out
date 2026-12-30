@@ -1,0 +1,4 @@
+reg=0xff00
+enable=0
+irq=0
+channel=0

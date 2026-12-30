@@ -1,0 +1,7 @@
+basic
+neg
+trail
+words
+under
+over
+min

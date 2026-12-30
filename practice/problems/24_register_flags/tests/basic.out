@@ -1,0 +1,4 @@
+reg=0x0017
+enable=1
+irq=1
+channel=5
