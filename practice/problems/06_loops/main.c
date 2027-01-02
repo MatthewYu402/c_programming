@@ -43,7 +43,7 @@ int main(void) {
 
     while (token != NULL) {
       char* endptr;
-      errno = 0; // resert before every call
+      errno = 0; // reset before every call
 
       long val = strtol(token, &endptr, 10);
 
